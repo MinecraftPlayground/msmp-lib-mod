@@ -1,6 +1,6 @@
 package dev.loat.msmp.mixin;
 
-import net.minecraft.core.Registry;
+import net.minecraft.core.WritableRegistry;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.jsonrpc.IncomingRpcMethod;
 import org.spongepowered.asm.mixin.Mixin;
@@ -9,12 +9,12 @@ import org.spongepowered.asm.mixin.gen.Invoker;
 
 /**
  * Mixin accessor for the private
- * {@link IncomingRpcMethod.IncomingRpcMethodBuilder#register(Registry, Identifier)} method.
+ * {@link IncomingRpcMethod.IncomingRpcMethodBuilder#register(WritableRegistry, Identifier)} method.
  *
- * <p>The public {@code register(Registry, String)} overload always prepends
+ * <p>The public {@code register(WritableRegistry, String)} overload always prepends
  * {@code minecraft:} as the namespace via {@link Identifier#withDefaultNamespace(String)},
  * making it impossible to register methods under a custom namespace.
- * This accessor exposes the private {@code register(Registry, Identifier)} overload directly,
+ * This accessor exposes the private {@code register(WritableRegistry, Identifier)} overload directly,
  * allowing a fully custom {@link Identifier} (e.g. {@code entity_data:get_position})
  * to be used.</p>
  *
@@ -53,5 +53,5 @@ public interface IncomingRpcMethodBuilderAccessor<Params, Result> {
      * @return The registered {@link IncomingRpcMethod}
      */
     @Invoker("register")
-    IncomingRpcMethod<?, ?> invokeRegister(Registry<IncomingRpcMethod<?, ?>> registry, Identifier id);
+    IncomingRpcMethod<?, ?> invokeRegister(WritableRegistry<IncomingRpcMethod<?, ?>> registry, Identifier id);
 }

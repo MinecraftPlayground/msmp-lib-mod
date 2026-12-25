@@ -2,6 +2,7 @@ package dev.loat.msmp;
 
 import dev.loat.msmp.mixin.IncomingRpcMethodBuilderAccessor;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.WritableRegistry;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.jsonrpc.IncomingRpcMethod;
 import net.minecraft.server.jsonrpc.api.Schema;
@@ -58,7 +59,7 @@ public final class MSMPMethod<Param, Result> {
                 .description(description)
                 .param(name, paramSchema)
                 .response(name, resultSchema)
-        ).invokeRegister(BuiltInRegistries.INCOMING_RPC_METHOD, id);
+        ).invokeRegister((WritableRegistry<IncomingRpcMethod<?, ?>>) BuiltInRegistries.INCOMING_RPC_METHOD, id);
     }
 
     /**
@@ -83,6 +84,6 @@ public final class MSMPMethod<Param, Result> {
             IncomingRpcMethod.<Result>method(rpcFunction)
                 .description(description)
                 .response(name, resultSchema)
-        ).invokeRegister(BuiltInRegistries.INCOMING_RPC_METHOD, id);
+        ).invokeRegister((WritableRegistry<IncomingRpcMethod<?, ?>>) BuiltInRegistries.INCOMING_RPC_METHOD, id);
     }
 }
